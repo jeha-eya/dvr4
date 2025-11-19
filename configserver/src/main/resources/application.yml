@@ -1,9 +1,17 @@
+server:
+  port: 9999
+
 spring:
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+
   application:
     name: "configserver"
   profiles:
     active: git
-  #active: native
   cloud:
     config:
       server:
@@ -11,9 +19,13 @@ spring:
           uri: https://github.com/jeha-eya/config-repo.git
           default-label: main
           clone-on-start: true
-        #native:
-        #search-locations: file:///C:/Users\MTI\IdeaProjects\eya-spring-cloud\config-repo
-        #search-locations: "classpath:/config"
+        # native:
+        # search-locations: file:///C:/Users/MTI/IdeaProjects/eya-spring-cloud/config-repo
+        # search-locations: "classpath:/config"
 
-server:
-  port: 9999
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+

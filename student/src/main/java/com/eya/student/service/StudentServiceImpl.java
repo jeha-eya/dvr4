@@ -6,6 +6,7 @@ import com.eya.student.dto.StudentDto;
 import com.eya.student.entities.Student;
 import com.eya.student.repos.StudentRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.http.server.DelegatingServerHttpResponse;
 import org.springframework.stereotype.Service;
 //import org.springframework.web.reactive.function.client.WebClient;
 
@@ -26,6 +27,10 @@ public class StudentServiceImpl implements StudentService {
                 .block();*/
 
         DepartmentDto departmentDto = apiClient.getDepByCode(student.getDepcode());
+        if(departmentDto==null){
+            String dname = "undefined*";}
+        else{
+            String dname= departmentDto.getDepName();}
 
         StudentDto studentDto = new StudentDto(
                 student.getId(),

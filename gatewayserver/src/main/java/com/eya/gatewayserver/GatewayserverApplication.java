@@ -14,7 +14,7 @@ public class GatewayserverApplication {
     }
 
 
-   /* @Bean
+    @Bean
     public RouteLocator MyRouteConfig(RouteLocatorBuilder routeLocatorBuilder)
     {
         return routeLocatorBuilder.routes()
@@ -23,7 +23,10 @@ public class GatewayserverApplication {
                         .uri("lb://DEPARTEMENT-MICROSERVICE"))
                 .route(p -> p
                         .path("/api/Students/**")
+                        .filters(f -> f.circuitBreaker(config -> config.setName("studentCircuitBreaker*")
+                                .setFallbackUri("forward:/contactAdmin*")))
                         .uri("lb://STUDENT"))
                 .build();
-    }*/
+
+    }
 }
